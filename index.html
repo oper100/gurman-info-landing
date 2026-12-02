@@ -20,6 +20,17 @@
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- ЛР №10: стилі плагінів (Swiper, Fancybox) — до відтворення сторінки, щоб не було FOUC -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css"
+      integrity="sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iFczhNKtnYhF3NEXJM51"
+      crossorigin="anonymous">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css"
+      integrity="sha384-qlUhevqmCF5AxtnfkF0zXJClBzA6GJuX/UrLejCfE61bBGt+zo/My0AJ+ojVmUSb"
+      crossorigin="anonymous">
     <link rel="icon" href="assets/logo/logo.svg" type="image/svg+xml">
     <meta name="theme-color" content="#6b2638">
     <meta property="og:type" content="website">
@@ -106,6 +117,10 @@
             </h1>
             <p class="text-ink-muted">
               Каталог українських крафтових сирів і вин. Підбирайте поєднання за смаковим профілем без складного сомельє-жаргону.
+            </p>
+            <p class="min-h-14 font-heading text-xl font-semibold text-primary sm:min-h-7">
+              <span class="sr-only">Приклади пар: брі та шардоне, гауда та пінот нуар, бринза та рислінг.</span>
+              <span aria-hidden="true"><span id="typed-pairs">Брі та шардоне — ніжна класика.</span></span>
             </p>
             <div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
               <a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-btn px-6 py-3 text-base font-semibold no-underline transition-colors duration-150 ease-out border-primary bg-primary text-on-primary hover:border-primary-hover hover:bg-primary-hover active:bg-primary-pressed w-full sm:w-auto sm:whitespace-nowrap" href="#pairing">Підібрати ідеальну пару</a>
@@ -496,28 +511,127 @@
               </article>
             </li>
           </ul>
-          <h3 class="mt-12 font-body text-lg font-bold">Що кажуть користувачі</h3>
-          <ul class="mt-4 grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
-            <li class="flex">
-              <figure class="flex w-full flex-col justify-between gap-4 rounded-2xl border border-line-subtle bg-surface p-5 shadow-card">
-                <blockquote class="text-base"><p>«Купила брі до шардоне за підказкою сервісу — гості питали, де я знайшла таку пару.»</p></blockquote>
-                <figcaption class="text-sm font-semibold text-ink-muted">Ірина, Львів</figcaption>
-              </figure>
+        </div>
+      </section>
+
+      <!-- ЛР №10: слайдер відгуків (Swiper.js), налаштування в js/main.js -->
+      <section class="bg-surface py-10 md:py-16" id="reviews" aria-labelledby="reviews-title">
+        <div class="mx-auto w-full max-w-page px-4 sm:px-6 md:px-12 xl:px-30">
+          <h2 class="break-words font-heading text-h2-compact font-semibold md:text-h2" id="reviews-title">Відгуки гостей</h2>
+          <p class="mt-2 text-ink-muted">Пари, які гості вже спробували за підказкою сервісу.</p>
+
+          <div class="swiper reviews-swiper mt-8" role="group">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide">
+                <figure class="review-card">
+                  <div class="review-stars" role="img" aria-label="Оцінка 5 з 5">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                  </div>
+                  <blockquote><p>«Купила брі до шардоне за підказкою сервісу — гості питали, де я знайшла таку пару.»</p></blockquote>
+                  <figcaption><span class="review-avatar" aria-hidden="true">І</span>Ірина, Львів</figcaption>
+                </figure>
+              </div>
+              <div class="swiper-slide">
+                <figure class="review-card">
+                  <div class="review-stars" role="img" aria-label="Оцінка 5 з 5">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                  </div>
+                  <blockquote><p>«Нарешті пояснення без заумі: бачу, чому гауда пасує до пінот нуар, і наступного разу добираю сама.»</p></blockquote>
+                  <figcaption><span class="review-avatar" aria-hidden="true">М</span>Максим, Київ</figcaption>
+                </figure>
+              </div>
+              <div class="swiper-slide">
+                <figure class="review-card">
+                  <div class="review-stars" role="img" aria-label="Оцінка 5 з 5">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                  </div>
+                  <blockquote><p>«Користуюся перед кожною дегустацією вдома. Бринза з рислінгом — відкриття.»</p></blockquote>
+                  <figcaption><span class="review-avatar" aria-hidden="true">О</span>Олена, Чернівці</figcaption>
+                </figure>
+              </div>
+              <div class="swiper-slide">
+                <figure class="review-card">
+                  <div class="review-stars" role="img" aria-label="Оцінка 5 з 5">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                  </div>
+                  <blockquote><p>«Мав пекоріно і не знав, що відкрити. Ігристе підійшло краще за червоне, яке я збирався брати.»</p></blockquote>
+                  <figcaption><span class="review-avatar" aria-hidden="true">А</span>Андрій, Івано-Франківськ</figcaption>
+                </figure>
+              </div>
+              <div class="swiper-slide">
+                <figure class="review-card">
+                  <div class="review-stars" role="img" aria-label="Оцінка 5 з 5">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                  </div>
+                  <blockquote><p>«Дор блю з токаєм тепер наш десерт на свята. Пояснення про солодке й солоне переконало навіть скептиків.»</p></blockquote>
+                  <figcaption><span class="review-avatar" aria-hidden="true">С</span>Софія, Одеса</figcaption>
+                </figure>
+              </div>
+              <div class="swiper-slide">
+                <figure class="review-card">
+                  <div class="review-stars" role="img" aria-label="Оцінка 5 з 5">
+                    <i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i><i class="fa-solid fa-star" aria-hidden="true"></i>
+                  </div>
+                  <blockquote><p>«Моцарела з совіньйоном — легка вечеря за п’ять хвилин. Зручно, що видно відсоток збігу.»</p></blockquote>
+                  <figcaption><span class="review-avatar" aria-hidden="true">Т</span>Тарас, Ужгород</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="reviews-controls">
+            <button class="reviews-btn reviews-prev" type="button"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+            <div class="reviews-pagination"></div>
+            <button class="reviews-btn reviews-next" type="button"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            <button class="reviews-btn reviews-toggle" type="button" aria-label="Зупинити автопрокрутку" hidden>
+              <i class="fa-solid fa-pause" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="mt-8 flex justify-center">
+            <a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-btn px-6 py-3 text-base font-semibold no-underline transition-colors duration-150 ease-out border-primary bg-transparent text-primary hover:bg-primary hover:text-on-primary active:bg-primary-pressed w-full sm:w-auto" href="#subscribe">Підписатися на розсилку</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ЛР №10: галерея (Fancybox), один альбом через data-fancybox -->
+      <section class="py-10 md:py-16" id="gallery" aria-labelledby="gallery-title">
+        <div class="mx-auto w-full max-w-page px-4 sm:px-6 md:px-12 xl:px-30">
+          <h2 class="break-words font-heading text-h2-compact font-semibold md:text-h2" id="gallery-title">Атмосфера</h2>
+          <p class="mt-2 text-ink-muted">Пари з каталогу, ферми та виноробні. Натисніть на фото чи відео, щоб роздивитися ближче.</p>
+
+          <ul class="mt-8 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3">
+            <li>
+              <a class="gallery-item" href="assets/images/hero.jpg" data-fancybox="gurman-gallery" data-caption="Сир і вино на дегустаційному столі">
+                <img class="object-[80%_center]" src="assets/images/hero.webp" alt="Пляшка й келих червоного вина поруч із сиром на дошці" width="1376" height="768" loading="lazy">
+              </a>
             </li>
-            <li class="flex">
-              <figure class="flex w-full flex-col justify-between gap-4 rounded-2xl border border-line-subtle bg-surface p-5 shadow-card">
-                <blockquote class="text-base"><p>«Нарешті пояснення без заумі: бачу, чому гауда пасує до пінот нуар, і наступного разу добираю сама.»</p></blockquote>
-                <figcaption class="text-sm font-semibold text-ink-muted">Максим, Київ</figcaption>
-              </figure>
+            <li>
+              <a class="gallery-item" href="assets/images/pair-brie-chardonnay.webp" data-fancybox="gurman-gallery" data-caption="Брі + шардоне: кремова текстура сиру й маслянисті ноти вина">
+                <img src="assets/images/pair-brie-chardonnay.webp" alt="Брі та келих шардоне" width="800" height="600" loading="lazy">
+              </a>
             </li>
-            <li class="flex">
-              <figure class="flex w-full flex-col justify-between gap-4 rounded-2xl border border-line-subtle bg-surface p-5 shadow-card">
-                <blockquote class="text-base"><p>«Користуюся перед кожною дегустацією вдома. Бринза з рислінгом — відкриття.»</p></blockquote>
-                <figcaption class="text-sm font-semibold text-ink-muted">Олена, Чернівці</figcaption>
-              </figure>
+            <li>
+              <a class="gallery-item" href="assets/images/pair-gouda-pinot.webp" data-fancybox="gurman-gallery" data-caption="Гауда + пінот нуар: м’які таніни підкреслюють горіхові ноти">
+                <img src="assets/images/pair-gouda-pinot.webp" alt="Гауда та келих пінот нуар" width="800" height="600" loading="lazy">
+              </a>
+            </li>
+            <li>
+              <a class="gallery-item gallery-video" href="assets/video/gurman-table.mp4" data-fancybox="gurman-gallery" data-type="html5video" data-poster="assets/images/gallery-video-poster.webp" data-caption="Дегустаційний стіл: сир, вино й виноград">
+                <img src="assets/images/gallery-video-poster.webp" alt="Відео: сир і вино на дегустаційному столі" width="1280" height="720" loading="lazy">
+                <span class="gallery-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+              </a>
+            </li>
+            <li>
+              <a class="gallery-item" href="assets/images/producer-farm.webp" data-fancybox="gurman-gallery" data-caption="Ферма «Карпатська», Закарпаття">
+                <img src="assets/images/producer-farm.webp" alt="Пасовище серед пагорбів" width="600" height="400" loading="lazy">
+              </a>
+            </li>
+            <li>
+              <a class="gallery-item" href="assets/images/producer-estate.webp" data-fancybox="gurman-gallery" data-caption="Маєток «Лиман», Одещина">
+                <img src="assets/images/producer-estate.webp" alt="Винний льох із бочками" width="600" height="400" loading="lazy">
+              </a>
             </li>
           </ul>
-          <a class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-btn px-6 py-3 text-base font-semibold no-underline transition-colors duration-150 ease-out border-primary bg-transparent text-primary hover:bg-primary hover:text-on-primary active:bg-primary-pressed mt-8 w-full sm:w-auto" href="#subscribe">Підписатися на розсилку</a>
         </div>
       </section>
 
@@ -700,6 +814,8 @@
               <li><a class="inline-flex min-h-11 items-center text-base no-underline transition-colors duration-150 hover:text-primary hover:underline" href="#how">Як це працює</a></li>
               <li><a class="inline-flex min-h-11 items-center text-base no-underline transition-colors duration-150 hover:text-primary hover:underline" href="#popular">Популярні пари</a></li>
               <li><a class="inline-flex min-h-11 items-center text-base no-underline transition-colors duration-150 hover:text-primary hover:underline" href="#producers">Виробники</a></li>
+              <li><a class="inline-flex min-h-11 items-center text-base no-underline transition-colors duration-150 hover:text-primary hover:underline" href="#reviews">Відгуки</a></li>
+              <li><a class="inline-flex min-h-11 items-center text-base no-underline transition-colors duration-150 hover:text-primary hover:underline" href="#gallery">Атмосфера</a></li>
               <li><a class="inline-flex min-h-11 items-center text-base no-underline transition-colors duration-150 hover:text-primary hover:underline" href="#contacts">Контакти</a></li>
               <li><a class="inline-flex min-h-11 items-center text-base no-underline transition-colors duration-150 hover:text-primary hover:underline" href="#feedback">Написати нам</a></li>
               <li><a class="inline-flex min-h-11 items-center text-base no-underline transition-colors duration-150 hover:text-primary hover:underline" href="#subscribe">Підписка</a></li>
@@ -830,5 +946,20 @@
   }
 ]
     </script>
+
+    <!-- ЛР №10: бібліотеки з CDN, після них ініціалізація -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"
+      integrity="sha384-2UI1PfnXFjVMQ7/ZDEF70CR943oH3v6uZrFQGGqJYlvhh4g6z6uVktxYbOlAczav"
+      crossorigin="anonymous"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js"
+      integrity="sha384-BodKYo5iRmFaqEaP1o8AAu9hCHqLvNhSWEg12QF1IjPnl1SgsrwQMSMKUB4POJ18"
+      crossorigin="anonymous"></script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"
+      integrity="sha384-cMrTlShXEGSdSFA359p+3aVUxK/R+0TAfbRZMcTlAn8yqzxEDj05QsS65nTFMMj4"
+      crossorigin="anonymous"></script>
+    <script src="js/main.js"></script>
   </body>
 </html>
